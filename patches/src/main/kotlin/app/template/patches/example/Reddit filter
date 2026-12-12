@@ -1,0 +1,12 @@
+! Remove Reddit NSFW / age-gate modal, blur, and NSFW "View in app" button
+reddit.com#?##blocking-modal:remove()
+reddit.com#%#//scriptlet('remove-attr', 'blurred|embed-obscured', 'shreddit-blurred-container[reason="nsfw"]', 'stay')
+reddit.com#%#//scriptlet('trusted-suppress-native-method', 'CustomElementRegistry.prototype.define', '"xpromo-nsfw-blocking-container"', 'prevent')
+reddit.com#$##right-sidebar-container [style*="filter: blur"] { filter: none !important; }
+reddit.com###right-sidebar-container svg[icon-name="nsfw-fill"]
+reddit.com#$##right-sidebar-container .bg-media-background { background: transparent !important; background-color: transparent !important; }
+reddit.com##a.viewInApp[slot="view-in-app-button"]
+
+! Remove general "Open in app" bottom sheet and scroll lock
+reddit.com##.configured-xpromo
+reddit.com#$#body.rpl-scroll-lock { overflow: auto !important; padding-right: 0 !important; }
